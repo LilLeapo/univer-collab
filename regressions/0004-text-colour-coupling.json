@@ -1,0 +1,107 @@
+{
+  "id": "0004-text-colour-coupling",
+  "title": "Text colour removed on one side and changed on the other: a per-key style merge diverged because Univer copies the text colour into the underline/strikethrough colours",
+  "source": "design review before implementation (2026-12-07)",
+  "kind": "tp1",
+  "state": {
+    "props": {
+      "name": ""
+    },
+    "order": [
+      "s1"
+    ],
+    "sheets": {
+      "s1": {
+        "props": {
+          "name": "Tab1",
+          "tabColor": "",
+          "hidden": 0,
+          "freeze": {
+            "xSplit": 0,
+            "ySplit": 0,
+            "startRow": -1,
+            "startColumn": -1
+          },
+          "defaultColumnWidth": 88,
+          "defaultRowHeight": 24,
+          "showGridlines": 1,
+          "rightToLeft": 0
+        },
+        "rowCount": 6,
+        "colCount": 5,
+        "cells": {
+          "0": {
+            "0": {
+              "s": {
+                "$tx": {
+                  "ul": {
+                    "s": 1,
+                    "cl": {
+                      "rgb": "#0a0"
+                    }
+                  },
+                  "cl": {
+                    "rgb": "#0a0"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "rows": {},
+        "cols": {},
+        "merges": []
+      }
+    },
+    "opaque": {}
+  },
+  "a": [
+    {
+      "t": "cells.set",
+      "sheet": "s1",
+      "cells": {
+        "0": {
+          "0": {
+            "s": {
+              "$tx": {
+                "ul": {
+                  "s": 1,
+                  "cl": {
+                    "rgb": "#0a0"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "b": [
+    {
+      "t": "cells.set",
+      "sheet": "s1",
+      "cells": {
+        "0": {
+          "0": {
+            "s": {
+              "$tx": {
+                "cl": {
+                  "rgb": "#00f"
+                },
+                "ul": {
+                  "s": 1,
+                  "cl": {
+                    "rgb": "#00f"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "expect": "converge",
+  "note": "With cl and ul as separate last-writer-wins keys plus the \"decorations follow text colour\" rule, \"delete cl\" and \"set ul\" gave different results in the two orders. cl/ul/ol/st are now one group ($tx). Rewritten on 2026-12-07 (round-3 review, R3T-9) in the written form of OT_VERSION 3: the state as normalizeBook gives it (the defaults extraction fills in). Until then the case was written in the form of OT_VERSION 1 and replayForm converted it on every run. B was also changed on that date: written as {cl: #0a0, ul: {s: 1, cl: #00f}} (\"set the underline colour\" in the per-key form of version 1), its normal form is the text group the cell already had, so B changed nothing and the case no longer tested its title. B now changes the text colour to #00f, which Univer also gives the underline, while A removes the text colour and keeps the underline #0a0: the coupled keys of the title, written concurrently. The flat cl key of the old form is covered by 0019 (rejected)."
+}

@@ -1,0 +1,80 @@
+{
+  "id": "0003-sheet-remove-vs-move-index",
+  "title": "Removing a sheet that is concurrently moved left the removal with a stale position",
+  "source": "fuzzTp1 seed=1443578754 (2026-12-07)",
+  "kind": "tp1",
+  "state": {
+    "props": {
+      "name": ""
+    },
+    "order": [
+      "s1",
+      "s2"
+    ],
+    "sheets": {
+      "s1": {
+        "props": {
+          "name": "Tab1",
+          "tabColor": "",
+          "hidden": 0,
+          "freeze": {
+            "xSplit": 0,
+            "ySplit": 0,
+            "startRow": -1,
+            "startColumn": -1
+          },
+          "defaultColumnWidth": 88,
+          "defaultRowHeight": 24,
+          "showGridlines": 1,
+          "rightToLeft": 0
+        },
+        "rowCount": 6,
+        "colCount": 5,
+        "cells": {},
+        "rows": {},
+        "cols": {},
+        "merges": []
+      },
+      "s2": {
+        "props": {
+          "name": "Tab2",
+          "tabColor": "",
+          "hidden": 0,
+          "freeze": {
+            "xSplit": 0,
+            "ySplit": 0,
+            "startRow": -1,
+            "startColumn": -1
+          },
+          "defaultColumnWidth": 88,
+          "defaultRowHeight": 24,
+          "showGridlines": 1,
+          "rightToLeft": 0
+        },
+        "rowCount": 6,
+        "colCount": 5,
+        "cells": {},
+        "rows": {},
+        "cols": {},
+        "merges": []
+      }
+    },
+    "opaque": {}
+  },
+  "a": [
+    {
+      "t": "sheet.remove",
+      "sheet": "s1",
+      "index": 0
+    }
+  ],
+  "b": [
+    {
+      "t": "sheet.move",
+      "sheet": "s1",
+      "to": 1
+    }
+  ],
+  "expect": "converge",
+  "note": "T-L5 drops the move; the removal now takes its index from the move target. Rewritten on 2026-12-07 (round-3 review, R3T-9) in the written form of OT_VERSION 3: the state as normalizeBook gives it (the defaults extraction fills in). Until then the case was written in the form of OT_VERSION 1 and replayForm converted it on every run; the pair that is replayed is the same."
+}

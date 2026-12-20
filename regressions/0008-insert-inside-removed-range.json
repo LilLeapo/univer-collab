@@ -1,0 +1,88 @@
+{
+  "id": "0008-insert-inside-removed-range",
+  "title": "Insert strictly inside a concurrently removed range, with a merge spanning the range",
+  "source": "design review of T-S3 (2026-12-07)",
+  "kind": "tp1",
+  "state": {
+    "props": {
+      "name": ""
+    },
+    "order": [
+      "s1"
+    ],
+    "sheets": {
+      "s1": {
+        "props": {
+          "name": "Tab1",
+          "tabColor": "",
+          "hidden": 0,
+          "freeze": {
+            "xSplit": 0,
+            "ySplit": 0,
+            "startRow": -1,
+            "startColumn": -1
+          },
+          "defaultColumnWidth": 88,
+          "defaultRowHeight": 24,
+          "showGridlines": 1,
+          "rightToLeft": 0
+        },
+        "rowCount": 8,
+        "colCount": 4,
+        "cells": {
+          "4": {
+            "2": {
+              "c": {
+                "v": 1,
+                "t": 2
+              }
+            }
+          }
+        },
+        "rows": {},
+        "cols": {},
+        "merges": [
+          {
+            "r0": 1,
+            "r1": 6,
+            "c0": 0,
+            "c1": 1
+          }
+        ]
+      }
+    },
+    "opaque": {}
+  },
+  "a": [
+    {
+      "t": "rows.insert",
+      "sheet": "s1",
+      "at": 4,
+      "n": 2
+    },
+    {
+      "t": "cells.set",
+      "sheet": "s1",
+      "cells": {
+        "4": {
+          "3": {
+            "c": {
+              "v": "new",
+              "t": 1
+            }
+          }
+        }
+      }
+    }
+  ],
+  "b": [
+    {
+      "t": "rows.remove",
+      "sheet": "s1",
+      "at": 3,
+      "n": 3
+    }
+  ],
+  "expect": "converge",
+  "note": "Positional merge rules diverged here; anchor identity rules (02 §4.5) converge. Rewritten on 2026-12-07 (round-3 review, R3T-9) in the written form of OT_VERSION 3: the state as normalizeBook gives it (the defaults extraction fills in). Until then the case was written in the form of OT_VERSION 1 and replayForm converted it on every run; the pair that is replayed is the same."
+}

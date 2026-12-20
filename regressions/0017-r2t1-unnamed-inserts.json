@@ -1,0 +1,64 @@
+{
+  "id": "0017-r2t1-unnamed-inserts",
+  "title": "Two concurrent sheet.insert without raw.name both take the default name Sheet1, which T-P3 did not see",
+  "source": "adversarial review 2026-12-07-impl-r2-ot, finding R2T-1 (open question Q3-1)",
+  "kind": "tp1",
+  "state": {
+    "props": {
+      "name": "Book"
+    },
+    "order": [
+      "s1"
+    ],
+    "sheets": {
+      "s1": {
+        "props": {
+          "name": "Tab1",
+          "tabColor": "",
+          "hidden": 0,
+          "freeze": {
+            "xSplit": 0,
+            "ySplit": 0,
+            "startRow": -1,
+            "startColumn": -1
+          },
+          "defaultColumnWidth": 88,
+          "defaultRowHeight": 24,
+          "showGridlines": 1,
+          "rightToLeft": 0
+        },
+        "rowCount": 6,
+        "colCount": 5,
+        "cells": {},
+        "rows": {},
+        "cols": {},
+        "merges": []
+      }
+    },
+    "opaque": {}
+  },
+  "a": [
+    {
+      "t": "sheet.insert",
+      "sheet": "n1",
+      "index": 1,
+      "raw": {
+        "rowCount": 3,
+        "columnCount": 3
+      }
+    }
+  ],
+  "b": [
+    {
+      "t": "sheet.insert",
+      "sheet": "n2",
+      "index": 1,
+      "raw": {
+        "rowCount": 3,
+        "columnCount": 3
+      }
+    }
+  ],
+  "expect": "rejected",
+  "note": "b1 failed precheck on S.A (sheet name already in use). A sheet.insert raw must now be in normal form, which includes a valid name, so validateOp refuses both operations."
+}

@@ -1,0 +1,104 @@
+{
+  "id": "0024-r3t6-insert-vs-rename-differ-in-case",
+  "title": "A new sheet \"PLAN\" and a concurrent rename of another sheet to \"plan\"",
+  "source": "adversarial review 2026-12-07-impl-r3-ot, finding R3T-6",
+  "kind": "tp1",
+  "state": {
+    "props": {
+      "name": "Book"
+    },
+    "order": [
+      "s1",
+      "s2"
+    ],
+    "sheets": {
+      "s1": {
+        "props": {
+          "name": "Tab1",
+          "tabColor": "",
+          "hidden": 0,
+          "freeze": {
+            "xSplit": 0,
+            "ySplit": 0,
+            "startRow": -1,
+            "startColumn": -1
+          },
+          "defaultColumnWidth": 88,
+          "defaultRowHeight": 24,
+          "showGridlines": 1,
+          "rightToLeft": 0
+        },
+        "rowCount": 6,
+        "colCount": 5,
+        "cells": {},
+        "rows": {},
+        "cols": {},
+        "merges": []
+      },
+      "s2": {
+        "props": {
+          "name": "Tab2",
+          "tabColor": "",
+          "hidden": 0,
+          "freeze": {
+            "xSplit": 0,
+            "ySplit": 0,
+            "startRow": -1,
+            "startColumn": -1
+          },
+          "defaultColumnWidth": 88,
+          "defaultRowHeight": 24,
+          "showGridlines": 1,
+          "rightToLeft": 0
+        },
+        "rowCount": 6,
+        "colCount": 5,
+        "cells": {},
+        "rows": {},
+        "cols": {},
+        "merges": []
+      }
+    },
+    "opaque": {}
+  },
+  "a": [
+    {
+      "t": "sheet.insert",
+      "sheet": "n1",
+      "index": 0,
+      "raw": {
+        "name": "PLAN",
+        "tabColor": "",
+        "hidden": 0,
+        "freeze": {
+          "xSplit": 0,
+          "ySplit": 0,
+          "startRow": -1,
+          "startColumn": -1
+        },
+        "defaultColumnWidth": 88,
+        "defaultRowHeight": 24,
+        "showGridlines": 1,
+        "rightToLeft": 0,
+        "id": "n1",
+        "rowCount": 4,
+        "columnCount": 3,
+        "cellData": {},
+        "rowData": {},
+        "columnData": {},
+        "mergeData": []
+      }
+    }
+  ],
+  "b": [
+    {
+      "t": "sheet.set",
+      "sheet": "s1",
+      "props": {
+        "name": "plan"
+      }
+    }
+  ],
+  "expect": "converge",
+  "note": "Univer compares sheet names without regard to case. T-P3 (03 §4.5) now compares them the same way and gives the sheet of second dedupeName(second's name, second's sheet id); the checker (INV-M4) compares names without regard to case too, which is what makes this case fail on the old transform."
+}

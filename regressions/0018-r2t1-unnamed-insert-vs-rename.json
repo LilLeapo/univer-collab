@@ -1,0 +1,83 @@
+{
+  "id": "0018-r2t1-unnamed-insert-vs-rename",
+  "title": "sheet.insert without raw.name against a concurrent rename to the default name Sheet1",
+  "source": "adversarial review 2026-12-07-impl-r2-ot, finding R2T-1",
+  "kind": "tp1",
+  "state": {
+    "props": {
+      "name": "Book"
+    },
+    "order": [
+      "s1",
+      "s2"
+    ],
+    "sheets": {
+      "s1": {
+        "props": {
+          "name": "Tab1",
+          "tabColor": "",
+          "hidden": 0,
+          "freeze": {
+            "xSplit": 0,
+            "ySplit": 0,
+            "startRow": -1,
+            "startColumn": -1
+          },
+          "defaultColumnWidth": 88,
+          "defaultRowHeight": 24,
+          "showGridlines": 1,
+          "rightToLeft": 0
+        },
+        "rowCount": 6,
+        "colCount": 5,
+        "cells": {},
+        "rows": {},
+        "cols": {},
+        "merges": []
+      },
+      "s2": {
+        "props": {
+          "name": "Tab2",
+          "tabColor": "",
+          "hidden": 0,
+          "freeze": {
+            "xSplit": 0,
+            "ySplit": 0,
+            "startRow": -1,
+            "startColumn": -1
+          },
+          "defaultColumnWidth": 88,
+          "defaultRowHeight": 24,
+          "showGridlines": 1,
+          "rightToLeft": 0
+        },
+        "rowCount": 6,
+        "colCount": 5,
+        "cells": {},
+        "rows": {},
+        "cols": {},
+        "merges": []
+      }
+    },
+    "opaque": {}
+  },
+  "a": [
+    {
+      "t": "sheet.insert",
+      "sheet": "n1",
+      "index": 2,
+      "raw": {}
+    }
+  ],
+  "b": [
+    {
+      "t": "sheet.set",
+      "sheet": "s2",
+      "props": {
+        "name": "Sheet1"
+      }
+    }
+  ],
+  "expect": "rejected",
+  "note": "precheck took the missing name for Sheet1, nameSetBy for no name. The raw must now carry a valid name; precheck and nameSetBy share one helper for the name of a new sheet."
+}

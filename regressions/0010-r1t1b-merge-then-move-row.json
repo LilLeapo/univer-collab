@@ -1,0 +1,77 @@
+{
+  "id": "0010-r1t1b-merge-then-move-row",
+  "title": "A merges a column block then moves a row out of it; B merges a row inside it concurrently",
+  "source": "adversarial review 2026-12-07-spec-r1-transform, finding R1T-1 (b)",
+  "kind": "tp1",
+  "state": {
+    "props": {
+      "name": "Book"
+    },
+    "order": [
+      "S1"
+    ],
+    "sheets": {
+      "S1": {
+        "props": {
+          "name": "Tab-S1",
+          "tabColor": "",
+          "hidden": 0,
+          "freeze": {
+            "xSplit": 0,
+            "ySplit": 0,
+            "startRow": -1,
+            "startColumn": -1
+          },
+          "defaultColumnWidth": 88,
+          "defaultRowHeight": 24,
+          "showGridlines": 1,
+          "rightToLeft": 0
+        },
+        "rowCount": 7,
+        "colCount": 5,
+        "cells": {},
+        "rows": {},
+        "cols": {},
+        "merges": []
+      }
+    },
+    "opaque": {}
+  },
+  "a": [
+    {
+      "t": "merges.add",
+      "sheet": "S1",
+      "rects": [
+        {
+          "r0": 0,
+          "r1": 4,
+          "c0": 0,
+          "c1": 0
+        }
+      ]
+    },
+    {
+      "t": "rows.move",
+      "sheet": "S1",
+      "from": 2,
+      "n": 1,
+      "to": 6
+    }
+  ],
+  "b": [
+    {
+      "t": "merges.add",
+      "sheet": "S1",
+      "rects": [
+        {
+          "r0": 2,
+          "r1": 2,
+          "c0": 0,
+          "c1": 1
+        }
+      ]
+    }
+  ],
+  "expect": "converge",
+  "note": "Same cause as 0009."
+}

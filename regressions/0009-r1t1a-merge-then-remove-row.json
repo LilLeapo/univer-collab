@@ -1,0 +1,76 @@
+{
+  "id": "0009-r1t1a-merge-then-remove-row",
+  "title": "A merges A1:A3 then deletes row 4; B merges A3:B4 concurrently",
+  "source": "adversarial review 2026-12-07-spec-r1-transform, finding R1T-1 (a)",
+  "kind": "tp1",
+  "state": {
+    "props": {
+      "name": "Book"
+    },
+    "order": [
+      "S1"
+    ],
+    "sheets": {
+      "S1": {
+        "props": {
+          "name": "Tab-S1",
+          "tabColor": "",
+          "hidden": 0,
+          "freeze": {
+            "xSplit": 0,
+            "ySplit": 0,
+            "startRow": -1,
+            "startColumn": -1
+          },
+          "defaultColumnWidth": 88,
+          "defaultRowHeight": 24,
+          "showGridlines": 1,
+          "rightToLeft": 0
+        },
+        "rowCount": 6,
+        "colCount": 5,
+        "cells": {},
+        "rows": {},
+        "cols": {},
+        "merges": []
+      }
+    },
+    "opaque": {}
+  },
+  "a": [
+    {
+      "t": "merges.add",
+      "sheet": "S1",
+      "rects": [
+        {
+          "r0": 0,
+          "r1": 2,
+          "c0": 0,
+          "c1": 0
+        }
+      ]
+    },
+    {
+      "t": "rows.remove",
+      "sheet": "S1",
+      "at": 3,
+      "n": 1
+    }
+  ],
+  "b": [
+    {
+      "t": "merges.add",
+      "sheet": "S1",
+      "rects": [
+        {
+          "r0": 2,
+          "r1": 3,
+          "c0": 0,
+          "c1": 1
+        }
+      ]
+    }
+  ],
+  "expect": "converge",
+  "note": "With b1 = [b], the displacement of first's merge was hidden inside the add and vanished when the row removal destroyed the add. Server kept A1:A3, B had no merge, and the in-flight check could not notice."
+}

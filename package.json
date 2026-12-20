@@ -1,0 +1,36 @@
+{
+  "name": "univer-collab",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "packageManager": "pnpm@12.21.0",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "FUZZ_RUNS=${FUZZ_RUNS:-20000} vitest run",
+    "test:fast": "vitest run --project unit",
+    "test:regress": "vitest run packages/testkit/test/regressions.test.ts",
+    "test:mutants": "node scripts/mutants.ts",
+    "test:props": "vitest run --project props",
+    "fuzz": "FUZZ_RUNS=${FUZZ_RUNS:-200000} vitest run --project fuzz",
+    "soak": "SIM_RUNS=${SIM_RUNS:-3000} SIM_UNIVER_RUNS=${SIM_UNIVER_RUNS:-400} DIFF_RUNS=${DIFF_RUNS:-1500} vitest run --project unit packages/testkit/test/sim.test.ts packages/client/test/sim.univer.test.ts packages/client/test/apply.diff.test.ts packages/client/test/load.diff.test.ts packages/client/test/capture.diff.test.ts packages/testkit/test/sim.r10.test.ts packages/testkit/test/sim.r11.test.ts packages/testkit/test/sim.r13.test.ts packages/testkit/test/sim.r16.test.ts packages/testkit/test/sim.r17.test.ts packages/testkit/test/sim.file.test.ts packages/testkit/test/sim.bound.test.ts packages/client/test/hostile.diff.test.ts packages/client/test/adapters.r4.raw.test.ts packages/client/test/adapters.r4.plain.test.ts",
+    "verify": "pnpm typecheck && pnpm test"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/ws": "^8.5.13",
+    "fast-check": "^4.3.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  },
+  "dependencies": {
+    "@univerjs/core": "1.6.3",
+    "@univerjs/engine-formula": "1.6.3",
+    "@univerjs/sheets": "1.6.3",
+    "@univerjs/sheets-formula": "1.6.3",
+    "rxjs": "7.8.2",
+    "ws": "8.23.1"
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "id": "0005-rename-collision-intermediate-state",
+  "title": "Disambiguating two renames produced an intermediate state with two sheets of one name",
+  "source": "self-review while adding the unique-name invariant (2026-12-07)",
+  "kind": "tp1",
+  "state": {
+    "props": {
+      "name": ""
+    },
+    "order": [
+      "s1",
+      "s2"
+    ],
+    "sheets": {
+      "s1": {
+        "props": {
+          "name": "Tab1",
+          "tabColor": "",
+          "hidden": 0,
+          "freeze": {
+            "xSplit": 0,
+            "ySplit": 0,
+            "startRow": -1,
+            "startColumn": -1
+          },
+          "defaultColumnWidth": 88,
+          "defaultRowHeight": 24,
+          "showGridlines": 1,
+          "rightToLeft": 0
+        },
+        "rowCount": 6,
+        "colCount": 5,
+        "cells": {},
+        "rows": {},
+        "cols": {},
+        "merges": []
+      },
+      "s2": {
+        "props": {
+          "name": "Tab2",
+          "tabColor": "",
+          "hidden": 0,
+          "freeze": {
+            "xSplit": 0,
+            "ySplit": 0,
+            "startRow": -1,
+            "startColumn": -1
+          },
+          "defaultColumnWidth": 88,
+          "defaultRowHeight": 24,
+          "showGridlines": 1,
+          "rightToLeft": 0
+        },
+        "rowCount": 6,
+        "colCount": 5,
+        "cells": {},
+        "rows": {},
+        "cols": {},
+        "merges": []
+      }
+    },
+    "opaque": {}
+  },
+  "a": [
+    {
+      "t": "sheet.set",
+      "sheet": "s1",
+      "props": {
+        "name": "Plan"
+      }
+    },
+    {
+      "t": "sheet.set",
+      "sheet": "s1",
+      "props": {
+        "name": "Other"
+      }
+    }
+  ],
+  "b": [
+    {
+      "t": "sheet.set",
+      "sheet": "s2",
+      "props": {
+        "name": "Plan"
+      }
+    }
+  ],
+  "expect": "converge",
+  "note": "T-P3: a1 is now [rename second's sheet away, a] instead of [a, rename]. Rewritten on 2026-12-07 (round-3 review, R3T-9) in the written form of OT_VERSION 3: the state as normalizeBook gives it (the defaults extraction fills in). Until then the case was written in the form of OT_VERSION 1 and replayForm converted it on every run; the pair that is replayed is the same."
+}

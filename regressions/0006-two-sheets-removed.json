@@ -1,0 +1,80 @@
+{
+  "id": "0006-two-sheets-removed",
+  "title": "Two users delete two different sheets of a two-sheet workbook",
+  "source": "design review (2026-12-07)",
+  "kind": "tp1",
+  "state": {
+    "props": {
+      "name": ""
+    },
+    "order": [
+      "s1",
+      "s2"
+    ],
+    "sheets": {
+      "s1": {
+        "props": {
+          "name": "Tab1",
+          "tabColor": "",
+          "hidden": 0,
+          "freeze": {
+            "xSplit": 0,
+            "ySplit": 0,
+            "startRow": -1,
+            "startColumn": -1
+          },
+          "defaultColumnWidth": 88,
+          "defaultRowHeight": 24,
+          "showGridlines": 1,
+          "rightToLeft": 0
+        },
+        "rowCount": 6,
+        "colCount": 5,
+        "cells": {},
+        "rows": {},
+        "cols": {},
+        "merges": []
+      },
+      "s2": {
+        "props": {
+          "name": "Tab2",
+          "tabColor": "",
+          "hidden": 0,
+          "freeze": {
+            "xSplit": 0,
+            "ySplit": 0,
+            "startRow": -1,
+            "startColumn": -1
+          },
+          "defaultColumnWidth": 88,
+          "defaultRowHeight": 24,
+          "showGridlines": 1,
+          "rightToLeft": 0
+        },
+        "rowCount": 6,
+        "colCount": 5,
+        "cells": {},
+        "rows": {},
+        "cols": {},
+        "merges": []
+      }
+    },
+    "opaque": {}
+  },
+  "a": [
+    {
+      "t": "sheet.remove",
+      "sheet": "s1",
+      "index": 0
+    }
+  ],
+  "b": [
+    {
+      "t": "sheet.remove",
+      "sheet": "s2",
+      "index": 1
+    }
+  ],
+  "expect": "conflict",
+  "note": "Transforming both would leave a workbook without sheets. T-L3 now reports a conflict for different sheets. Rewritten on 2026-12-07 (round-3 review, R3T-9) in the written form of OT_VERSION 3: the state as normalizeBook gives it (the defaults extraction fills in). Until then the case was written in the form of OT_VERSION 1 and replayForm converted it on every run; the pair that is replayed is the same."
+}

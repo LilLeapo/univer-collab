@@ -1,0 +1,17 @@
+{
+  "confirmed": "2026-12-15",
+  "files": {
+    "packages/client/src/session.ts": "8d8c17dd851238254f6708f7ed86b76b0c68970a",
+    "packages/client/src/editor.ts": "0083e174515187dc2bcea443259e18c826fb098a",
+    "packages/protocol/src/index.ts": "97476f12db56434cee5eb8fab8aa7ec91e96b636",
+    "packages/server/src/hub.ts": "5cd5c88ca4b1162f8af4cedbc67652bd86f7d6bf",
+    "packages/server/src/room.ts": "524440fe2a5c8523e0896f5e804e069aca17f222",
+    "packages/testkit/src/net.ts": "e0224b22d206b73d0b964e953df16b06e6f41225",
+    "packages/testkit/src/check.ts": "7d1a5b123161fbb7de272e0e2dd6f623a955eccb",
+    "verification/custody/register.mjs": "8663c6220edf33e01ace525a00ce453ad270021e",
+    "verification/custody/worlds.ts": "bb5fa1c02c14e9fff1bd82373607c0faf92ed7b7",
+    "verification/custody/check.ts": "4b4d079ba163128db4beec44d56b1ee0cf2fd5fc",
+    "verification/custody/confirm.ts": "4c3e6325811b8b9b933194e8a602664516278293",
+    "verification/custody/findings.json": "381a71df4b5185cc1cd7cab88edcd49ec712dd8d"
+  }
+}

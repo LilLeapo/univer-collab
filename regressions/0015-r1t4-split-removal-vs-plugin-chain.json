@@ -1,0 +1,64 @@
+{
+  "id": "0015-r1t4-split-removal-vs-plugin-chain",
+  "title": "A removal that is split, or swallowed, by a concurrent change must not leave a path-dependent trace",
+  "source": "adversarial review 2026-12-07-spec-r1-transform, finding R1T-4",
+  "kind": "tp1",
+  "state": {
+    "props": {
+      "name": "Book"
+    },
+    "order": [
+      "S1"
+    ],
+    "sheets": {
+      "S1": {
+        "props": {
+          "name": "Tab-S1",
+          "tabColor": "",
+          "hidden": 0,
+          "freeze": {
+            "xSplit": 0,
+            "ySplit": 0,
+            "startRow": -1,
+            "startColumn": -1
+          },
+          "defaultColumnWidth": 88,
+          "defaultRowHeight": 24,
+          "showGridlines": 1,
+          "rightToLeft": 0
+        },
+        "rowCount": 8,
+        "colCount": 4,
+        "cells": {},
+        "rows": {},
+        "cols": {},
+        "merges": []
+      }
+    },
+    "opaque": {}
+  },
+  "a": [
+    {
+      "t": "rows.remove",
+      "sheet": "S1",
+      "at": 1,
+      "n": 4
+    }
+  ],
+  "b": [
+    {
+      "t": "rows.insert",
+      "sheet": "S1",
+      "at": 3,
+      "n": 1
+    },
+    {
+      "t": "rows.remove",
+      "sheet": "S1",
+      "at": 6,
+      "n": 1
+    }
+  ],
+  "expect": "converge",
+  "note": "The model used to count structural operations per sheet; the count differed between the two orders. The counter is gone; the opaque chains no longer mix it in."
+}

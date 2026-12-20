@@ -1,0 +1,131 @@
+{
+  "id": "0013-r1t3-move-then-insert-vs-remove",
+  "title": "A drags sheet X to the end and adds a sheet; B deletes X concurrently",
+  "source": "adversarial review 2026-12-07-spec-r1-transform, finding R1T-3",
+  "kind": "tp1",
+  "state": {
+    "props": {
+      "name": "Book"
+    },
+    "order": [
+      "X",
+      "Y",
+      "Z"
+    ],
+    "sheets": {
+      "X": {
+        "props": {
+          "name": "Tab-X",
+          "tabColor": "",
+          "hidden": 0,
+          "freeze": {
+            "xSplit": 0,
+            "ySplit": 0,
+            "startRow": -1,
+            "startColumn": -1
+          },
+          "defaultColumnWidth": 88,
+          "defaultRowHeight": 24,
+          "showGridlines": 1,
+          "rightToLeft": 0
+        },
+        "rowCount": 6,
+        "colCount": 5,
+        "cells": {},
+        "rows": {},
+        "cols": {},
+        "merges": []
+      },
+      "Y": {
+        "props": {
+          "name": "Tab-Y",
+          "tabColor": "",
+          "hidden": 0,
+          "freeze": {
+            "xSplit": 0,
+            "ySplit": 0,
+            "startRow": -1,
+            "startColumn": -1
+          },
+          "defaultColumnWidth": 88,
+          "defaultRowHeight": 24,
+          "showGridlines": 1,
+          "rightToLeft": 0
+        },
+        "rowCount": 6,
+        "colCount": 5,
+        "cells": {},
+        "rows": {},
+        "cols": {},
+        "merges": []
+      },
+      "Z": {
+        "props": {
+          "name": "Tab-Z",
+          "tabColor": "",
+          "hidden": 0,
+          "freeze": {
+            "xSplit": 0,
+            "ySplit": 0,
+            "startRow": -1,
+            "startColumn": -1
+          },
+          "defaultColumnWidth": 88,
+          "defaultRowHeight": 24,
+          "showGridlines": 1,
+          "rightToLeft": 0
+        },
+        "rowCount": 6,
+        "colCount": 5,
+        "cells": {},
+        "rows": {},
+        "cols": {},
+        "merges": []
+      }
+    },
+    "opaque": {}
+  },
+  "a": [
+    {
+      "t": "sheet.move",
+      "sheet": "X",
+      "to": 2
+    },
+    {
+      "t": "sheet.insert",
+      "sheet": "N",
+      "index": 1,
+      "raw": {
+        "name": "N",
+        "tabColor": "",
+        "hidden": 0,
+        "freeze": {
+          "xSplit": 0,
+          "ySplit": 0,
+          "startRow": -1,
+          "startColumn": -1
+        },
+        "defaultColumnWidth": 88,
+        "defaultRowHeight": 24,
+        "showGridlines": 1,
+        "rightToLeft": 0,
+        "id": "N",
+        "rowCount": 1000,
+        "columnCount": 20,
+        "cellData": {},
+        "rowData": {},
+        "columnData": {},
+        "mergeData": []
+      }
+    }
+  ],
+  "b": [
+    {
+      "t": "sheet.remove",
+      "sheet": "X",
+      "index": 0
+    }
+  ],
+  "expect": "converge",
+  "note": "The removal kept claiming X sat at index 0 after the move, so the insert index was adjusted the wrong way. Rewritten on 2026-12-07 (round-3 review, R3T-9) in the written form of OT_VERSION 3: a with its new-sheet raws and style entries in normal form (REQ-M38, REQ-M35). Until then the case was written in the form of OT_VERSION 1 and replayForm converted it on every run; the pair that is replayed is the same."
+}

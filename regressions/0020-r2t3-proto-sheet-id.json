@@ -1,0 +1,87 @@
+{
+  "id": "0020-r2t3-proto-sheet-id",
+  "title": "A sheet with the id __proto__ was invisible to bookToJson, digests and snapshots",
+  "source": "adversarial review 2026-12-07-impl-r2-ot, finding R2T-3; adapters review R2A-5",
+  "kind": "tp1",
+  "state": {
+    "props": {
+      "name": "Book"
+    },
+    "order": [
+      "s1"
+    ],
+    "sheets": {
+      "s1": {
+        "props": {
+          "name": "Tab1",
+          "tabColor": "",
+          "hidden": 0,
+          "freeze": {
+            "xSplit": 0,
+            "ySplit": 0,
+            "startRow": -1,
+            "startColumn": -1
+          },
+          "defaultColumnWidth": 88,
+          "defaultRowHeight": 24,
+          "showGridlines": 1,
+          "rightToLeft": 0
+        },
+        "rowCount": 6,
+        "colCount": 5,
+        "cells": {},
+        "rows": {},
+        "cols": {},
+        "merges": []
+      }
+    },
+    "opaque": {}
+  },
+  "a": [
+    {
+      "t": "sheet.insert",
+      "sheet": "__proto__",
+      "index": 1,
+      "raw": {
+        "name": "P",
+        "tabColor": "",
+        "hidden": 0,
+        "freeze": {
+          "xSplit": 0,
+          "ySplit": 0,
+          "startRow": -1,
+          "startColumn": -1
+        },
+        "defaultColumnWidth": 88,
+        "defaultRowHeight": 24,
+        "showGridlines": 1,
+        "rightToLeft": 0,
+        "id": "__proto__",
+        "rowCount": 3,
+        "columnCount": 3,
+        "cellData": {},
+        "rowData": {},
+        "columnData": {},
+        "mergeData": []
+      }
+    }
+  ],
+  "b": [
+    {
+      "t": "cells.set",
+      "sheet": "s1",
+      "cells": {
+        "0": {
+          "0": {
+            "c": {
+              "v": 1,
+              "t": 2
+            }
+          }
+        }
+      }
+    }
+  ],
+  "expect": "rejected",
+  "note": "Sheet ids that are property names of Object.prototype are malformed (REQ-M37); bookToJson, bookToRaw and the checker write sheet ids as own properties."
+}

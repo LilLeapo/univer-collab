@@ -1,0 +1,86 @@
+{
+  "id": "0007-insert-same-gap-order",
+  "title": "Concurrent inserts at one gap: rows of first must come first on every replica",
+  "source": "mutation test survivor (2026-12-07)",
+  "kind": "tp1",
+  "state": {
+    "props": {
+      "name": ""
+    },
+    "order": [
+      "s1"
+    ],
+    "sheets": {
+      "s1": {
+        "props": {
+          "name": "Tab1",
+          "tabColor": "",
+          "hidden": 0,
+          "freeze": {
+            "xSplit": 0,
+            "ySplit": 0,
+            "startRow": -1,
+            "startColumn": -1
+          },
+          "defaultColumnWidth": 88,
+          "defaultRowHeight": 24,
+          "showGridlines": 1,
+          "rightToLeft": 0
+        },
+        "rowCount": 6,
+        "colCount": 5,
+        "cells": {},
+        "rows": {},
+        "cols": {},
+        "merges": []
+      }
+    },
+    "opaque": {}
+  },
+  "a": [
+    {
+      "t": "rows.insert",
+      "sheet": "s1",
+      "at": 2,
+      "n": 1
+    },
+    {
+      "t": "cells.set",
+      "sheet": "s1",
+      "cells": {
+        "2": {
+          "0": {
+            "c": {
+              "v": "A",
+              "t": 1
+            }
+          }
+        }
+      }
+    }
+  ],
+  "b": [
+    {
+      "t": "rows.insert",
+      "sheet": "s1",
+      "at": 2,
+      "n": 2
+    },
+    {
+      "t": "cells.set",
+      "sheet": "s1",
+      "cells": {
+        "2": {
+          "0": {
+            "c": {
+              "v": "B",
+              "t": 1
+            }
+          }
+        }
+      }
+    }
+  ],
+  "expect": "converge",
+  "note": "The model alone cannot tell empty rows apart, so a wrong tie-break survived. The checker now labels inserted rows with the side that inserted them. Rewritten on 2026-12-07 (round-3 review, R3T-9) in the written form of OT_VERSION 3: the state as normalizeBook gives it (the defaults extraction fills in). Until then the case was written in the form of OT_VERSION 1 and replayForm converted it on every run; the pair that is replayed is the same."
+}

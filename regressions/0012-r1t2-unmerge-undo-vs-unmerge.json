@@ -1,0 +1,89 @@
+{
+  "id": "0012-r1t2-unmerge-undo-vs-unmerge",
+  "title": "A unmerges and re-merges (undo); B unmerges the same range concurrently",
+  "source": "adversarial review 2026-12-07-spec-r1-transform, finding R1T-2",
+  "kind": "tp1",
+  "state": {
+    "props": {
+      "name": "Book"
+    },
+    "order": [
+      "S1"
+    ],
+    "sheets": {
+      "S1": {
+        "props": {
+          "name": "Tab-S1",
+          "tabColor": "",
+          "hidden": 0,
+          "freeze": {
+            "xSplit": 0,
+            "ySplit": 0,
+            "startRow": -1,
+            "startColumn": -1
+          },
+          "defaultColumnWidth": 88,
+          "defaultRowHeight": 24,
+          "showGridlines": 1,
+          "rightToLeft": 0
+        },
+        "rowCount": 6,
+        "colCount": 5,
+        "cells": {},
+        "rows": {},
+        "cols": {},
+        "merges": [
+          {
+            "r0": 0,
+            "r1": 1,
+            "c0": 0,
+            "c1": 1
+          }
+        ]
+      }
+    },
+    "opaque": {}
+  },
+  "a": [
+    {
+      "t": "merges.remove",
+      "sheet": "S1",
+      "rects": [
+        {
+          "r0": 0,
+          "r1": 1,
+          "c0": 0,
+          "c1": 1
+        }
+      ]
+    },
+    {
+      "t": "merges.add",
+      "sheet": "S1",
+      "rects": [
+        {
+          "r0": 0,
+          "r1": 1,
+          "c0": 0,
+          "c1": 1
+        }
+      ]
+    }
+  ],
+  "b": [
+    {
+      "t": "merges.remove",
+      "sheet": "S1",
+      "rects": [
+        {
+          "r0": 0,
+          "r1": 1,
+          "c0": 0,
+          "c1": 1
+        }
+      ]
+    }
+  ],
+  "expect": "converge",
+  "note": "B's removal had already been absorbed by A's but was kept, and then deleted the merge A had restored."
+}

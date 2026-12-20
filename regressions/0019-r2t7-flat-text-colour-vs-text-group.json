@@ -1,0 +1,78 @@
+{
+  "id": "0019-r2t7-flat-text-colour-vs-text-group",
+  "title": "A flat cl style key and a text group written concurrently: equal models, but Univer got the colour of whichever key was unflattened last",
+  "source": "adversarial review 2026-12-07-impl-r2-ot, finding R2T-7 (open question Q2-2)",
+  "kind": "tp1",
+  "state": {
+    "props": {
+      "name": "Book"
+    },
+    "order": [
+      "s1"
+    ],
+    "sheets": {
+      "s1": {
+        "props": {
+          "name": "Tab1",
+          "tabColor": "",
+          "hidden": 0,
+          "freeze": {
+            "xSplit": 0,
+            "ySplit": 0,
+            "startRow": -1,
+            "startColumn": -1
+          },
+          "defaultColumnWidth": 88,
+          "defaultRowHeight": 24,
+          "showGridlines": 1,
+          "rightToLeft": 0
+        },
+        "rowCount": 6,
+        "colCount": 5,
+        "cells": {},
+        "rows": {},
+        "cols": {},
+        "merges": []
+      }
+    },
+    "opaque": {}
+  },
+  "a": [
+    {
+      "t": "cells.set",
+      "sheet": "s1",
+      "cells": {
+        "0": {
+          "0": {
+            "s": {
+              "cl": {
+                "rgb": "#ff0000"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "b": [
+    {
+      "t": "cells.set",
+      "sheet": "s1",
+      "cells": {
+        "0": {
+          "0": {
+            "s": {
+              "$tx": {
+                "cl": {
+                  "rgb": "#00ff00"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "expect": "rejected",
+  "note": "Every style entry of an operation must now be in the normal form of REQ-M35: a text colour belongs in the text group, so the flat cl is malformed. unflattenStyle no longer depends on key order."
+}
